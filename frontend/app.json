@@ -1,22 +1,36 @@
 {
   "expo": {
-    "name": "frontend",
+    "name": "نبض الحياة",
     "slug": "frontend",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نحتاج موقعك لإرسال إحداثياتك للمسعفين عند الطوارئ",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "نحتاج موقعك لإرسال إحداثياتك للمسعفين عند الطوارئ",
+        "NSMotionUsageDescription": "نحتاج الحركة لرصد السقوط المفاجئ",
+        "NSHealthShareUsageDescription": "نقرأ العلامات الحيوية لحماية صحتك",
+        "NSHealthUpdateUsageDescription": "نحدّث سجل صحتك بعد قراءة المستشعرات"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000"
+        "backgroundColor": "#050B14"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACTIVITY_RECOGNITION",
+        "BODY_SENSORS",
+        "VIBRATE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -31,10 +45,22 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#000"
+          "backgroundColor": "#050B14"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "نحتاج موقعك لإرسال إحداثياتك للمسعفين عند الطوارئ"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "تأمين بيانات جلستك الطبية"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

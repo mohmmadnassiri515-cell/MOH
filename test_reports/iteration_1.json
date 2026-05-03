@@ -1,0 +1,64 @@
+{
+  "summary": "First-time full testing for Pulse of Life (نبض الحياة) after MVP implementation. Backend: 16/16 pytest tests PASSED covering auth, JWT, medical profile encryption (AES-256-GCM with raw MongoDB enc:: verification), vitals ingestion with auto-alert on BPM/SpO2/Temp thresholds, 2-min anti-spam cooldown, manual SOS alert, alerts listing/sort, device status/toggle, and response cleanliness (no _id/user_id/password_hash leaks). Frontend (Expo web preview @ 390x844): login, register, medical-setup (via seeded user), home (live pulsing heart + BPM + vital cards + device card + quick SOS + simulate button), vitals (3 charts BPM/SpO2/Temp), SOS (red circular button + location/vitals cards), profile (decrypted Sister Layla / +966500000002 / Penicillin / Aspirin visible), and settings (streaming toggle + AES-256 encryption badges + logout) all render correctly in Arabic RTL with proper testIDs. End-to-end encryption round-trip (frontend → POST /api/medical-profile → enc:: in Mongo → GET /api/medical-profile → decrypted Arabic names) verified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "tabs/home.tsx simulate-anomaly-btn -> src/vitals.tsx simulateAnomaly()",
+        "issue": "Simulate-anomaly does NOT push vitals past alert thresholds. With pull=0.08, step=4, and only 8 ticks, BPM starting at 76 can only reach ~117 (below bpm_max=130); SpO2 barely touches ~93 (spo2_min=92); Temp peaks ~38.1 (<38.5 temp_max). Observed: peak BPM=108 over 25s after button press. Therefore the advertised 'auto-alert within ~10s on threshold breach' debug flow rarely fires end-to-end through the simulated watch. RECOMMENDED FIX: either (a) raise anomaly count to ~16 ticks, (b) raise pull factor during anomaly to 0.25+, or (c) set targets more extreme (bpm→200, spo2→82, temp→40) so thresholds are confidently crossed within ~10s.",
+        "testID": "simulate-anomaly-btn",
+        "priority": "HIGH"
+      },
+      {
+        "component": "tabs/_layout.tsx (bottom tab bar, elevated center SOS tab)",
+        "issue": "The elevated floating center SOS tab's overlay container (absolutely positioned) intercepts pointer events on its adjacent sibling tabs — especially 'الإعدادات' — causing clicks on those tab labels to be blocked at certain scroll positions. First navigation usually works; re-entering settings after scrolling failed (Playwright reported 'subtree intercepts pointer events' on the floating wrapper). Recommend adding pointerEvents='box-none' on the overlay wrapper of the floating SOS tab so only the SOS button itself captures taps.",
+        "testID": "",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "global",
+        "issues": [
+          "Multiple 'shadow* style props are deprecated. Use boxShadow' warnings in console — React Native Web deprecation; non-blocking but should migrate for future RN/Expo SDK compatibility.",
+          "'props.pointerEvents is deprecated. Use style.pointerEvents' — migrate to style.pointerEvents.",
+          "Expo CLI reports dependency version mismatches: @react-native-async-storage/async-storage@3.0.2 (expected 2.2.0), expo-location@55.1.8 (expected ~19.0.8), expo-secure-store@55.0.13 (expected ~15.0.8), react-native-svg@15.15.4 (expected 15.12.1). Align with 'npx expo install --check' to avoid runtime issues on device."
+        ]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_pulse_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Tune simulateAnomaly() in /app/frontend/src/vitals.tsx so at least one metric reliably crosses its threshold within ~10s (increase tick count, pull factor, or target extremity). This is needed so the end-to-end 'watch-streams-deterioration → auto-alert → emergency-phone-notified' demo actually fires in the UI.",
+    "Fix the bottom tab center SOS overlay pointer-event interception so adjacent tabs (especially 'الإعدادات' and 'الملف الطبي') are always tappable.",
+    "Address React Native Web deprecation warnings (shadow* → boxShadow, props.pointerEvents → style.pointerEvents).",
+    "Run 'npx expo install --check' to align expo-location/expo-secure-store/async-storage/react-native-svg versions with installed Expo SDK."
+  ],
+  "critical_code_review_comments": [
+    "encryption.py correctly uses AES-GCM with HKDF-derived 256-bit key; verified raw Mongo docs hold enc:: prefixed ciphertext for all sensitive fields including list items.",
+    "server.py auth uses bcrypt + JWT (HS256, 30d expiry) with clean user serialization (password_hash and _id excluded).",
+    "Vitals anti-spam cooldown (<120s between auto alerts) verified via test_critical_bpm_triggers_alert.",
+    "Pydantic EmailStr + min_length=6 validate registration input.",
+    "Consider adding rate limiting / brute-force protection on /api/auth/login (currently unlimited retries)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_pulse_api.py (new pytest suite with 16 tests)"
+  ],
+  "success_rate": {
+    "backend": "100% (16/16 pytest)",
+    "frontend": "~85% (all screens render and nav works; simulate-anomaly doesn't trigger alert due to tuning; one tab overlay issue)"
+  },
+  "seed_data_creation": "Tests create TEST_*@test.com users with medical profiles. Not auto-cleaned but prefixed TEST_ for manual cleanup. Seeded ahmed@test.com continues to work.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend is solid — reuse /app/backend/tests/test_pulse_api.py. Key things to re-verify after main agent fix: (1) click simulate-anomaly-btn on home, wait 15-20s, then GET /api/alerts via the logged-in session should include a fresh auto_vital_critical row, AND the home screen should display an in-app Alert popup via useVitals.lastAutoAlert. (2) Navigate through all 5 bottom tabs including 'الإعدادات' after scrolling home to verify no pointer-event interception. (3) Verify Mongo raw docs still have enc:: prefix (test_raw_mongo_stores_encrypted). The web preview URL is https://pulse-emergency.preview.emergentagent.com; seeded creds ahmed@test.com / test1234 already have medical profile with thresholds 50/130/92/38.5.",
+  "rca_of_issue": "simulate-anomaly ineffective: walk() uses pull=0.08 and the anomaly window is 8 ticks (~20s). From center BPM=76 toward anomaly target=160 with step=4, the peak BPM achievable is ~117 (below the 130 threshold). Similarly SpO2 (center 98 → target 88, step 1) and Temp (center 36.7 → target 39.2, step 0.1) do not reliably cross their thresholds within the 8-tick window. Fix the parameters so at least one metric reliably breaches within ~10s."
+}

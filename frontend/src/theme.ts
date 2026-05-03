@@ -1,0 +1,17 @@
+export const C = {
+  bg: "#050B14",
+  surface: "#0D192B",
+  surfaceElevated: "#152640",
+  surfaceHigh: "#1E3355",
+  primary: "#00E5FF",
+  primaryGlow: "rgba(0, 229, 255, 0.4)",
+  sosRed: "#FF3B30",
+  sosRedGlow: "rgba(255, 59, 48, 0.6)",
+  white: "#FFFFFF",
+  textMain: "#FFFFFF",
+  textMuted: "#94A3B8",
+  textDim: "#64748B",
+  success: "#10B981",
+  warning: "#F59E0B",
+  border: "#1E3355",
+};

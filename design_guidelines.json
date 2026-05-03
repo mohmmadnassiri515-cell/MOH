@@ -1,0 +1,115 @@
+{
+  "project_context": {
+    "app_type": "React Native Expo SDK 54 (expo-router)",
+    "domain": "News Intelligence & Social Media Analytics",
+    "core_feature": "Bilingual (Arabic RTL / English LTR) Data Analysis & Predictions",
+    "target_platform": "iOS, Android, Web (Universal Mobile-First)"
+  },
+  "theme_archetype": {
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Dark Intelligence",
+    "theme": "DARK",
+    "reasoning": "A dark, command-center feel is required for intelligence/analytics apps. The Iraqi flag colors (Red, White, Black, Green) perfectly map to a high-contrast dark theme: Black base, White high-legibility text, Red/Green for functional data visualization (sentiment, alerts, growth) without generic gradients."
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "elevated": "#141414",
+      "overlay": "rgba(0, 0, 0, 0.7)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A3A3A3",
+      "muted": "#525252"
+    },
+    "brand_accents": {
+      "iraq_red": "#CE1126",
+      "iraq_green": "#007A3D",
+      "iraq_white": "#FFFFFF"
+    },
+    "functional": {
+      "positive_sentiment": "#007A3D",
+      "negative_sentiment": "#CE1126",
+      "neutral_sentiment": "#525252",
+      "border": "rgba(255, 255, 255, 0.1)"
+    },
+    "guidelines": "NEVER use pure black #000000; stick to #0A0A0A. Avoid generic blue gradients. Red and Green should be used as functional indicators (trends up/down) or sparse high-impact accents. Ensure text contrast against dark backgrounds."
+  },
+  "typography": {
+    "banned_fonts": ["Inter", "Roboto", "Open Sans", "System Default"],
+    "selected_fonts": {
+      "english": "Outfit (Geometric, modern intelligence)",
+      "arabic": "Cairo or IBM Plex Sans Arabic (Highly legible, modern)"
+    },
+    "scales": {
+      "h1_hero": "text-4xl sm:text-5xl font-black tracking-tighter leading-tight",
+      "h2_section": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3_card": "text-xl font-semibold",
+      "body": "text-base font-normal leading-relaxed",
+      "caption": "text-sm font-medium tracking-wide uppercase text-muted"
+    },
+    "guidelines": "In React Native, ensure font families switch dynamically based on the active language state. Use 'Outfit-Bold' etc. for custom fonts. Apply tight tracking to large headings for a premium feel."
+  },
+  "layout_and_spacing": {
+    "rtl_ltr_strategy": {
+      "css_logical_properties": "CRITICAL: ALWAYS use layout-agnostic styles in React Native. Use `paddingStart` instead of `paddingLeft`, `marginStart` instead of `marginLeft`, `borderStartWidth`, `borderEndWidth`. This guarantees automatic mirrored layout in Expo when `I18nManager.isRTL` changes.",
+      "text_align": "Use `textAlign: 'auto'` or explicitly `left`/`right` mapped to the current language direction."
+    },
+    "padding_scale": {
+      "screen_edge": "p-4 md:p-6",
+      "card_internal": "p-6",
+      "items_gap": "gap-4"
+    },
+    "components": {
+      "bottom_tab_bar": "Deep black #0A0A0A with a crisp 1px top border (border-white/10). Active icon gets iraq_green tint. Inactive icon is #A3A3A3.",
+      "cards": "Flat design, no drop shadows. Background #141414, 1px subtle border border-white/10. Corner radius max 12px (rounded-xl) for a sharp, tactical look.",
+      "buttons": "Solid fill (iraq_green or iraq_red) or ghost variant (transparent with 1px border). High contrast white text. Min height 48px for thumb touch targets."
+    }
+  },
+  "components_strategy": {
+    "language_toggle": "Sticky header component with explicit 'عربي' and 'ENG' toggle. Must instantly call I18nManager.forceRTL() and restart the app/router to reflect structural changes.",
+    "social_feed_cards": "Display dense data. Avatar, timestamp (Start), sentiment badge (End). Use E1 'Control Room' bento approach: dense, strict grid, high scannability.",
+    "sentiment_charts": "Use Recharts (if Web) or react-native-gifted-charts/Victory. Colors: #007A3D (Positive), #CE1126 (Negative), #FFFFFF (Neutral).",
+    "future_predictions_view": "Abstract hero image overlay (black/60) with 'Glassmorphism' cards floating above containing AI generated text predictions."
+  },
+  "motion_and_interactions": {
+    "library": "react-native-reanimated",
+    "transitions": "Use spring animations for screen transitions and toggle switches. Avoid heavy, slow animations. Keep it snappy like a command center.",
+    "loading_states": "Use skeleton loaders matching the #141414 elevated background, animated with a subtle white/5 shimmer, rather than standard spinners."
+  },
+  "accessibility_and_testing": {
+    "testing_attributes": "All interactive elements MUST use `testID` (React Native equivalent of data-testid). Format: kebab-case, role-based. e.g., `testID=\"language-toggle-button\"`, `testID=\"social-feed-card\"`.",
+    "contrast": "Text must meet APCA or WCAG 2 standards. Grey text (#A3A3A3) on #0A0A0A passes 4.5:1.",
+    "touch_targets": "Minimum 44x44px for all interactable elements."
+  },
+  "assets_and_media": {
+    "icon_library": "phosphor-react-native or lucide-react-native (for clean, geometric strokes)",
+    "images": [
+      {
+        "category": "baghdad_skyline_background",
+        "description": "Abstract/Moody sunset skyline of Baghdad, useful for onboarding screens or behind a heavy dark overlay.",
+        "url": "https://images.unsplash.com/photo-1737314417180-63bf5f60714e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwxfHxiYWdoZGFkJTIwc2t5bGluZSUyMHN1bnNldHxlbnwwfHx8fDE3Nzc4MTUzMDl8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "future_predictions_abstract",
+        "description": "Abstract data visualization with green glowing effects. Perfect as a header background for the Future Predictions AI section.",
+        "url": "https://images.unsplash.com/photo-1762279388979-6a430989284c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwbmV0d29ya3xlbnwwfHx8fDE3Nzc4MTUzMDl8MA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "social_network_graph",
+        "description": "Abstract white and wavy connection lines. Good for the Trending Hashtags hero.",
+        "url": "https://images.unsplash.com/photo-1765046255479-669cf07a0230?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwbmV0d29ya3xlbnwwfHx8fDE3Nzc4MTUzMDl8MA&ixlib=rb-4.1.0&q=85"
+      }
+    ],
+    "fallback_generative_prompts": [
+      "High-end dark mode mobile app background, abstract geometric shapes inspired by intelligence and data, using subtle deep reds, emerald greens, and stark white on an obsidian black canvas, premium glassmorphism texture, studio lighting, highly detailed"
+    ]
+  },
+  "instructions_to_main_agent": {
+    "1": "You are building a React Native Expo (SDK 54) app with expo-router.",
+    "2": "Only use React Native components (View, Text, Image, TouchableOpacity, ScrollView) or Expo components. DO NOT use raw HTML elements like <div>, <span>, or <button>.",
+    "3": "Use `StyleSheet.create` or NativeWind (if configured) for styling. Ensure all layout directions use `paddingStart`, `marginStart`, etc., to support RTL (Arabic) natively.",
+    "4": "Integrate the provided real image URLs from `assets_and_media`. Do NOT use placeholder domains.",
+    "5": "Include `testID=\"xyz-role-button\"` on every interactive component.",
+    "6": "Ensure the language toggle actually updates state/context and triggers `I18nManager.forceRTL(true/false)`."
+  }
+}

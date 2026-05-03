@@ -1,0 +1,46 @@
+{
+  "summary": "Backend: 13/13 pytest tests PASS (100%) covering /api/posts (list+filters+single+404), /api/trending, /api/sentiment, /api/predictions (incl. regenerate via Gemini), /api/analyze (EN+AR). Frontend: Landing screen + Feed screen + Post Detail navigation work. Issues: tab-bar testIDs not exposed on web (trends/sentiment/predictions tabs unreachable in automation), language-toggle testID missing, AI Analyze button on post detail did not produce visible analysis-result element within 8s, and post detail info row appears to swap category and platform labels.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "(tabs)/_layout.tsx", "issue": "tabBarTestID does not render as data-testid on Expo web. Tabs trends/sentiment/predictions are not selectable by testID in automation. Wrap with custom tabBar or add testID via tabBarButton to expose data-testid.", "testID": "tab-trends/tab-sentiment/tab-predictions", "priority": "HIGH"},
+      {"component": "src/LanguageToggle.tsx", "issue": "Language toggle visually rendered (EN | عربي) but no element with testID='lang-toggle' was found by automation. Add testID to TouchableOpacity buttons (e.g., lang-toggle-en / lang-toggle-ar).", "testID": "lang-toggle", "priority": "MEDIUM"},
+      {"component": "app/post/[id].tsx", "issue": "Tapping AI Analyze button did not reveal an element with testID='analysis-result' within 8 seconds. Either (a) the testID is named differently, (b) loading state has no testID, or (c) onPress handler/state is not triggering result render.", "testID": "analyze-btn / analysis-result", "priority": "HIGH"},
+      {"component": "app/post/[id].tsx", "issue": "Info row appears to mis-label fields: 'SOCIETY' label shows value 'facebook' (i.e., category label paired with platform value, or vice versa). Verify labels-to-values mapping for engagement/category/platform stats.", "testID": "", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Tab navigation post landing", "issue": "Cannot navigate to Trends/Sentiment/Predictions tabs via automation — tab button data-testids absent. Manually navigating to /(tabs)/trends fell back to /feed/trends -> Unmatched Route (Expo router treats nested path incorrectly when (tabs) group is omitted from URL).", "affected_testIDs": ["tab-trends", "tab-sentiment", "tab-predictions"]}
+    ],
+    "design_issues": [
+      {"screen": "Landing", "issues": ["Background image area appears blank/dark on web preview — verify ImageBackground source loads (Unsplash URL may be blocked or slow)."]}
+    ],
+    "react_native_issues": [
+      {"component": "Image (multiple)", "issue": "Console warnings: 'Image: style.resizeMode is deprecated. Please use props.resizeMode' — migrate resizeMode from style to prop."},
+      {"component": "Unknown", "issue": "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents'."}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iraq_pulse.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Expose data-testid for tab buttons on web — tabBarTestID may not propagate; consider tabBarButton wrapper or use testID prop on a custom tabBar to enable e2e tab navigation.",
+    "Add testID to Language Toggle (e.g., 'lang-toggle-en', 'lang-toggle-ar') so language switching can be tested.",
+    "Verify AI Analyze flow on /post/[id]: ensure loading and result containers carry testIDs ('analyze-loading', 'analysis-result') and that Analyze onPress correctly calls /api/analyze and renders summary_en/summary_ar/key_points (backend confirmed working in 2-3s).",
+    "Fix label/value pairing in post detail info row — 'SOCIETY' label currently shows 'facebook' value; ensure category and platform are correctly paired with their labels.",
+    "Migrate Image resizeMode from style to prop and pointerEvents from prop to style to clear deprecation warnings."
+  ],
+  "critical_code_review_comments": [
+    "server.py line 347: timezone handling is convoluted — `latest.replace(tzinfo=timezone.utc) if latest.tzinfo is None` inside ternary computing age is hard to read; refactor for clarity.",
+    "server.py: predictions cache invalidation uses delete_many+insert_many — not atomic; consider transaction or upsert pattern.",
+    "server.py /analyze: no input length validation — long text can cause LLM cost/latency spikes; add max length (e.g., 5000 chars).",
+    "server.py: heavy imports (emergentintegrations) inside route handlers — fine for cold start but consider top-level import for predictability."
+  ],
+  "updated_files": ["/app/backend/tests/test_iraq_pulse.py (created)"],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "~50% (Landing + Feed + Post navigation OK; Tabs nav, Lang toggle, AI Analyze result not verified)"},
+  "seed_data_creation": "Backend auto-seeds 10 posts + 8 trends on startup (already present). No additional seed data created.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend fully passing — focus retest on (1) tab navigation via testIDs after E1 adds them, (2) AI Analyze result rendering on post detail, (3) language toggle EN<->AR with RTL flip on landing+feed, (4) Trends/Sentiment/Predictions screens once reachable. Mobile viewport 390x844. Use https://social-pulse-iraq.preview.emergentagent.com.",
+  "rca_of_issue": "Tab testIDs missing on web: Expo Router's tabBarTestID is rendered for native but may not be set as data-testid on web tab buttons depending on @react-navigation/bottom-tabs web build. Workaround: provide custom tabBarButton that adds testID prop, or supply data-set/testID via tabBarItemStyle. Lang toggle testID likely just not declared — only the parent View has 'lang-toggle' or the buttons use no testID. AI Analyze: backend /api/analyze returns 200 in ~3s (verified by pytest); UI either lacks testID on result container or onPress not hooked correctly."
+}

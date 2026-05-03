@@ -318,17 +318,23 @@ async def get_trending():
 @api_router.get("/sentiment", response_model=SentimentBreakdown)
 async def get_sentiment():
     await seed_if_empty()
-    cursor = db.posts.find({}, {"_id": 0})
+    pipeline = [
+        {"$group": {
+            "_id": {"category": "$category", "sentiment": "$sentiment"},
+            "count": {"$sum": 1},
+        }}
+    ]
     positive = negative = neutral = 0
     by_cat: Dict[str, Dict[str, int]] = {}
-    async for p in cursor:
-        s = p.get("sentiment", "neutral")
-        c = p.get("category", "society")
+    async for row in db.posts.aggregate(pipeline):
+        c = row["_id"].get("category", "society")
+        s = row["_id"].get("sentiment", "neutral")
+        n = row["count"]
         by_cat.setdefault(c, {"positive": 0, "negative": 0, "neutral": 0})
-        by_cat[c][s] = by_cat[c].get(s, 0) + 1
-        if s == "positive": positive += 1
-        elif s == "negative": negative += 1
-        else: neutral += 1
+        by_cat[c][s] = by_cat[c].get(s, 0) + n
+        if s == "positive": positive += n
+        elif s == "negative": negative += n
+        else: neutral += n
     return SentimentBreakdown(
         positive=positive, negative=negative, neutral=neutral,
         total=positive + negative + neutral, by_category=by_cat

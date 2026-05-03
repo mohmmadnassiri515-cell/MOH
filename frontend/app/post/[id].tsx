@@ -96,13 +96,17 @@ export default function PostDetail() {
         </View>
 
         <View style={styles.metaRow}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={styles.metaLbl}>{t("engagement")}</Text>
             <Text style={styles.metaVal}>{post.engagement.toLocaleString()}</Text>
           </View>
-          <View>
-            <Text style={styles.metaLbl}>{t(post.category as any).toUpperCase()}</Text>
-            <Text style={styles.metaVal}>{post.platform}</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.metaLbl}>{isRTL ? "الفئة" : "CATEGORY"}</Text>
+            <Text style={styles.metaVal}>{t(post.category as any)}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.metaLbl}>{isRTL ? "المنصة" : "PLATFORM"}</Text>
+            <Text style={[styles.metaVal, { textTransform: "capitalize" }]}>{post.platform}</Text>
           </View>
         </View>
 
@@ -114,7 +118,10 @@ export default function PostDetail() {
             disabled={analyzing}
           >
             {analyzing ? (
-              <ActivityIndicator color={COLORS.white} />
+              <View testID="analysis-loading" style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
+                <ActivityIndicator color={COLORS.white} />
+                <Text style={styles.analyzeBtnTxt}>{t("analyzing")}</Text>
+              </View>
             ) : (
               <>
                 <Ionicons name="sparkles" size={16} color={COLORS.white} />
@@ -123,7 +130,7 @@ export default function PostDetail() {
             )}
           </TouchableOpacity>
         ) : (
-          <View style={styles.analysisCard} testID="analysis-card">
+          <View style={styles.analysisCard} testID="analysis-result">
             <View style={[styles.row, isRTL && styles.rowRev, { justifyContent: "space-between" }]}>
               <Text style={styles.analysisTitle}>{t("summary")}</Text>
               <Text style={styles.analysisScore}>

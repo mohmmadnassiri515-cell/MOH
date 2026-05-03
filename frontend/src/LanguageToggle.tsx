@@ -6,7 +6,7 @@ import { COLORS, SPACING, RADIUS } from "./theme";
 export default function LanguageToggle() {
   const { lang, setLang } = useI18n();
   return (
-    <View style={styles.wrap} testID="language-toggle-container">
+    <View style={styles.wrap} testID="lang-toggle">
       <TouchableOpacity
         testID="language-toggle-en"
         style={[styles.btn, lang === "en" && styles.active]}

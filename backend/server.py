@@ -655,11 +655,19 @@ async def list_chats(user=Depends(get_current_user)):
         {"$limit": 100},
     ]
     rooms = await db.chats.aggregate(pipeline).to_list(200)
+    # Batch fetch other users to avoid N+1
+    other_ids: List[str] = []
+    for r in rooms:
+        last = r["last"]
+        oid = last["to_user_id"] if last["from_user_id"] == user["id"] else last["from_user_id"]
+        other_ids.append(oid)
+    users_list = await db.users.find({"id": {"$in": other_ids}}).to_list(len(other_ids) or 1)
+    users_by_id = {u["id"]: u for u in users_list}
     out = []
     for r in rooms:
         last = r["last"]
         other_id = last["to_user_id"] if last["from_user_id"] == user["id"] else last["from_user_id"]
-        other = await db.users.find_one({"id": other_id})
+        other = users_by_id.get(other_id)
         if not other:
             continue
         out.append(

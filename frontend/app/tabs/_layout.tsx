@@ -42,6 +42,7 @@ export default function TabsLayout() {
           title: "الطوارئ",
           tabBarIcon: ({ focused }) => (
             <View
+              pointerEvents="none"
               style={{
                 width: 52,
                 height: 52,

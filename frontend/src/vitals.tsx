@@ -52,11 +52,11 @@ export function VitalsProvider({ children }: { children: React.ReactNode }) {
 
   const tick = async () => {
     const s = stateRef.current;
-    // anomaly mode biases metrics to unsafe values for ~8 ticks
+    // anomaly mode biases metrics to critical values for ~16 ticks (~40s total)
     if (s.anomaly > 0) {
-      s.bpm = walk(s.bpm, 160, 4, 40, 200);
-      s.spo2 = walk(s.spo2, 88, 1, 70, 100);
-      s.temp = walk(s.temp, 39.2, 0.1, 35, 41);
+      s.bpm = walk(s.bpm, 185, 10, 40, 210);
+      s.spo2 = walk(s.spo2, 82, 3, 70, 100);
+      s.temp = walk(s.temp, 39.8, 0.3, 35, 41);
       s.anomaly -= 1;
     } else {
       s.bpm = walk(s.bpm, 76, 2, 55, 110);

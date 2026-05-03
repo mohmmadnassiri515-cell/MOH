@@ -1,0 +1,106 @@
+{
+  "theme": "dark",
+  "archetype": "Premium Medical Tech",
+  "direction": "RTL",
+  "colors": {
+    "background": "#050B14",
+    "surface": "#0D192B",
+    "surfaceElevated": "#152640",
+    "primary": "#00E5FF",
+    "primaryGlow": "rgba(0, 229, 255, 0.4)",
+    "sosRed": "#FF3B30",
+    "sosRedGlow": "rgba(255, 59, 48, 0.6)",
+    "textMain": "#FFFFFF",
+    "textMuted": "#94A3B8",
+    "success": "#10B981",
+    "warning": "#F59E0B"
+  },
+  "typography": {
+    "fontFamily": "Tajawal, System",
+    "sizes": {
+      "h1": "32px",
+      "h2": "24px",
+      "h3": "20px",
+      "bodyLarge": "18px",
+      "body": "16px",
+      "caption": "14px"
+    },
+    "weights": {
+      "bold": "700",
+      "medium": "500",
+      "regular": "400"
+    }
+  },
+  "spacing": {
+    "screenPadding": "24px",
+    "cardPadding": "20px",
+    "elementGap": "16px",
+    "touchTargetMin": "48px"
+  },
+  "radii": {
+    "card": "20px",
+    "button": "12px",
+    "pill": "999px"
+  },
+  "shadows": {
+    "cyanGlow": "0px 0px 15px rgba(0, 229, 255, 0.5)",
+    "redGlow": "0px 0px 20px rgba(255, 59, 48, 0.6)",
+    "cardElevated": "0px 8px 24px rgba(0, 0, 0, 0.4)"
+  },
+  "image_urls": [
+    {
+      "category": "logo",
+      "url": "https://customer-assets.emergentagent.com/job_9f473893-9b6a-4b8b-a2b3-f8ad0d211a52/artifacts/zolty8wf_IMG_%D9%A2%D9%A0%D9%A2%D9%A6%D9%A0%D9%A5%D9%A0%D9%A3_%D9%A1%D9%A7%D9%A5%D9%A8%D9%A3%D9%A3.png",
+      "description": "App Logo for Splash and Header"
+    },
+    {
+      "category": "smartwatch_mockup",
+      "url": "https://images.unsplash.com/photo-1498887983185-44bfeb64b956?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBzbWFydCUyMHdhdGNoJTIwYmxhY2slMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NzgyMDY2OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Smart watch pairing screen graphic"
+    },
+    {
+      "category": "avatar_placeholder",
+      "url": "https://images.unsplash.com/photo-1762117499003-c82eea0c6b51?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxlbGRlcmx5JTIwYXJhYiUyMG1hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NzgyMDY3M3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Elderly patient profile avatar"
+    }
+  ],
+  "components": {
+    "VitalsCard": {
+      "style": "Dark surface with cyan gradient border if active, inner padding 20px, large numerical text, small trend chart.",
+      "animation": "Subtle pulsing opacity on the heart/icon when live data is coming.",
+      "testId": "vitals-card"
+    },
+    "SOSButton": {
+      "style": "Massive circular button (120x120), solid red background, heavy red shadow (redGlow), white 'SOS / طوارئ' text.",
+      "interaction": "On press: scale down slightly, trigger 3-second visual countdown with haptic feedback.",
+      "testId": "sos-emergency-button"
+    },
+    "BottomTabNavigation": {
+      "style": "Glassmorphism or dark elevated surface at bottom. 5 tabs evenly spaced. Active tab has cyan icon and cyan glow.",
+      "testId": "bottom-nav-bar"
+    },
+    "AlertCard": {
+      "style": "List item with red accent border for critical, yellow for warning. Timestamp, location pin, and vital snapshot.",
+      "testId": "alert-history-card"
+    },
+    "EmptyState": {
+      "style": "Centered layout, muted icon, and supportive text (e.g., 'No alerts yet') to maintain premium feel without looking broken.",
+      "testId": "empty-state-view"
+    }
+  },
+  "layout_guidelines": {
+    "RTL_Enforcement": "Set I18nManager.forceRTL(true) in the app entry point. Ensure all directional styles use logical properties (paddingStart, marginEnd, etc.).",
+    "Accessibility": "Elderly audience focus: Minimum 48x48px touch targets for all interactive elements. High contrast text (minimum 4.5:1 ratio). Ensure font weights are 'medium' or 'bold' for readability.",
+    "Animations": "Use React Native Reanimated. Emphasize the 'Pulse of Life' theme with heartbeat scaling effects on critical indicators. Add a pulse animation ring around the SOS button."
+  },
+  "instructions_to_main_agent": [
+    "Use Javascript (.js) for all files. Do not use Typescript (.tsx).",
+    "Initialize Expo project. Apply styling utilizing standard StyleSheet or NativeWind with the exact color hexes provided.",
+    "Create 5 bottom tabs: الرئيسية (Home), الحيوية (Vitals), الطوارئ (SOS), الملف الطبي (Medical Profile), الإعدادات (Settings).",
+    "Implement the large prominent SOS Button on the الطوارئ (Emergency) tab with a 3-second countdown mechanism before alert.",
+    "Use react-native-svg or victory-native for the Vitals History 24h/7d charts.",
+    "Incorporate the provided app logo on the Splash Screen and Onboarding.",
+    "Ensure the Smart Watch Pairing screen clearly illustrates connection status utilizing the smartwatch_mockup image.",
+    "Add data-testid to ALL interactive elements for QA testing."
+  ]
+}

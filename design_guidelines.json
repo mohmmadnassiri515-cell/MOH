@@ -1,0 +1,198 @@
+{
+  "brand_identity": {
+    "name": "مهن العراق (Iraq Trades)",
+    "mood": "Trustworthy, Professional, Premium, Reliable, Clear",
+    "theme": "Light Theme",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) - Localized for Middle Eastern Professionalism",
+    "rationale": "For an Iraqi services marketplace, trust and official credibility are paramount. We use a Deep Midnight Blue anchor (associated with security and finance) paired with Mesopotamian Gold (for verified badges) and clean white surfaces. This avoids generic tech gradients and establishes a premium, reliable Iraqi brand identity."
+  },
+  "colors": {
+    "primary": {
+      "default": "#0A2540",
+      "light": "#1E3A8A",
+      "dark": "#020617"
+    },
+    "secondary": {
+      "default": "#155E75",
+      "light": "#0891B2"
+    },
+    "accent": {
+      "gold_badge": "#D4AF37",
+      "gold_light": "#FEF08A"
+    },
+    "background": {
+      "default": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F1F5F9"
+    },
+    "states": {
+      "success": "#10B981",
+      "error": "#E11D48",
+      "warning": "#F59E0B",
+      "info": "#3B82F6"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "disabled": "#94A3B8",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E2E8F0",
+      "focus": "#94A3B8"
+    }
+  },
+  "typography": {
+    "primary_family": "Tajawal",
+    "display_family": "Cairo",
+    "install_notes": "Use @expo-google-fonts/tajawal and @expo-google-fonts/cairo.",
+    "scale": {
+      "h1": {
+        "fontFamily": "Cairo_700Bold",
+        "fontSize": 32,
+        "lineHeight": 44,
+        "letterSpacing": -0.5
+      },
+      "h2": {
+        "fontFamily": "Cairo_600SemiBold",
+        "fontSize": 24,
+        "lineHeight": 34,
+        "letterSpacing": 0
+      },
+      "h3": {
+        "fontFamily": "Tajawal_700Bold",
+        "fontSize": 20,
+        "lineHeight": 30,
+        "letterSpacing": 0
+      },
+      "body_large": {
+        "fontFamily": "Tajawal_500Medium",
+        "fontSize": 18,
+        "lineHeight": 28
+      },
+      "body_regular": {
+        "fontFamily": "Tajawal_400Regular",
+        "fontSize": 16,
+        "lineHeight": 26
+      },
+      "body_small": {
+        "fontFamily": "Tajawal_400Regular",
+        "fontSize": 14,
+        "lineHeight": 22
+      },
+      "label": {
+        "fontFamily": "Tajawal_500Medium",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "textTransform": "uppercase"
+      }
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "border_radius": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "full": 9999
+  },
+  "shadows": {
+    "sm": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 1 },
+      "shadowOpacity": 0.05,
+      "shadowRadius": 2,
+      "elevation": 1
+    },
+    "md": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.08,
+      "shadowRadius": 8,
+      "elevation": 3
+    },
+    "lg": {
+      "shadowColor": "#0A2540",
+      "shadowOffset": { "width": 0, "height": 12 },
+      "shadowOpacity": 0.1,
+      "shadowRadius": 16,
+      "elevation": 6
+    }
+  },
+  "rtl_guidelines": {
+    "direction": "Force RTL using I18nManager.forceRTL(true) in Expo.",
+    "layout_props": "ALWAYS use logical properties: paddingStart, paddingEnd, marginStart, marginEnd, borderStartWidth instead of Left/Right.",
+    "icons": "Mirror directional icons (back, next, arrows). Use lucide-react-native and flip if necessary.",
+    "alignment": "Text should align to 'flex-start' which will map to the right side in RTL mode.",
+    "numbers": "Keep phone numbers and English characters LTR within text components."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg: primary.default, text: text.inverse, rounded: md, height: 56, shadow: sm. Bold Cairo text.",
+      "secondary": "bg: transparent, border: 1px border.default, text: primary.default",
+      "action": "bg: accent.gold_badge (for premium/verify actions), text: primary.dark"
+    },
+    "cards": {
+      "surface": "bg: background.surface, border: 1px border.default, rounded: lg, shadow: sm",
+      "padding": "spacing.lg (24px) for breathing room"
+    },
+    "inputs": {
+      "style": "bg: background.surface, border: 1px solid border.default, rounded: md, height: 56, paddingStart: spacing.md",
+      "focus": "borderColor: primary.default, borderWidth: 2"
+    },
+    "map_markers": {
+      "technician_available": "bg: primary.default, icon: white, small accent dot (success) for active status.",
+      "verified_technician": "bg: primary.default, border: 2px accent.gold_badge"
+    },
+    "badges": {
+      "verified": "Row layout: Gold shield icon (accent.gold_badge) + small Tajawal_500Medium text. Minimalist.",
+      "category_chip": "bg: background.surface_alt, rounded: full, paddingHorizontal: 16, paddingVertical: 8. Active: bg: primary.default, text: inverse."
+    },
+    "chat_bubbles": {
+      "sent": "bg: primary.default, text: inverse, rounded-lg, bottom-start radius 4",
+      "received": "bg: background.surface, border: 1px border.default, rounded-lg, bottom-end radius 4"
+    }
+  },
+  "screens": {
+    "splash": {
+      "layout": "Solid background.primary.default (#0A2540) with Gold Accent Logo. Minimal fade-in animation.",
+      "status_bar": "light-content"
+    },
+    "customer_home": {
+      "layout": "Full-screen MapView. Floating top search bar (glassmorphism/surface). Horizontal ScrollView of category chips below search. Floating bottom card for quick technician preview.",
+      "bottom_tab": "Blur/Surface background, active tab icon tinted primary.default."
+    },
+    "technician_profile": {
+      "layout": "Header image or solid color. Avatar overlapping header (rounded-full, border-4 surface). Name + Verified Gold Badge. Grid masonry for work album.",
+      "rating_section": "3 distinct progress bars for Quality, Price, Timing."
+    },
+    "chat": {
+      "layout": "Header with tech name + avatar. FlatList inverted for messages. Input accessory view at bottom with attach icon."
+    },
+    "technician_dashboard": {
+      "layout": "Grid of 3 summary cards (Today's Orders, Earnings, Rating). List of incoming requests (Accept/Reject buttons in Success/Error colors)."
+    },
+    "digital_receipt": {
+      "layout": "Paper-like surface (background.surface). Line items row. Signature Pad view at bottom. 'Send to Customer' primary button."
+    }
+  },
+  "media": {
+    "placeholders": {
+      "avatar_technician_1": "https://images.unsplash.com/photo-1758874574397-e56dfcfc116d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBtaWRkbGUlMjBlYXN0ZXJuJTIwbWFsZSUyMHdvcmtlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NzgzMzg2M3ww&ixlib=rb-4.1.0&q=85",
+      "avatar_technician_2": "https://images.unsplash.com/photo-1651596082255-bcb4993cee27?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBtaWRkbGUlMjBlYXN0ZXJuJTIwbWFsZSUyMHdvcmtlciUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NzgzMzg2M3ww&ixlib=rb-4.1.0&q=85",
+      "work_plumbing_1": "https://images.unsplash.com/photo-1545193329-4a052e14eb8f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxwbHVtYmVyJTIwZml4aW5nJTIwcGlwZXMlMjBjbG9zZSUyMHVwfGVufDB8fHx8MTc3NzgzMzg2M3ww&ixlib=rb-4.1.0&q=85",
+      "work_electrical_1": "https://images.unsplash.com/photo-1751486289947-4f5f5961b3aa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxlbGVjdHJpY2lhbiUyMHdvcmtpbmclMjB3aXJlcyUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzc3ODMzODYzfDA&ixlib=rb-4.1.0&q=85",
+      "work_painting_1": "https://images.unsplash.com/photo-1688372198189-de6a51777a81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w7NTY2NzR8MHwxfHNlYXJjaHwzfHxwYWludGVyJTIwcGFpbnRpbmclMjB3YWxsfGVufDB8fHx8MTc3NzgzMzg3OHww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "testing_attributes": {
+    "rule": "All interactive and key informational elements MUST include a testID attribute (React Native equivalent of data-testid).",
+    "convention": "kebab-case, role-based. e.g., testID='login-submit-button', testID='category-chip-electrician'."
+  }
+}

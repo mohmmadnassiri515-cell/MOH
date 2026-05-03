@@ -1,0 +1,117 @@
+{
+  "theme": "light",
+  "archetype": "1_and_5_hybrid",
+  "design_philosophy": "Luxurious Feminine E-commerce: Elegance, warmth, and premium feel with strong RTL alignment.",
+  "colors": {
+    "primary": {
+      "DEFAULT": "#9B111E",
+      "foreground": "#FFFFFF",
+      "description": "Deep Ruby for CTAs, prominent accents, and main branding elements."
+    },
+    "secondary": {
+      "DEFAULT": "#F4E1E1",
+      "foreground": "#9B111E",
+      "description": "Dusty Pink / Rose Gold for soft backgrounds, tags, and secondary buttons."
+    },
+    "accent": {
+      "DEFAULT": "#D4AF37",
+      "foreground": "#2C1A1D",
+      "description": "Gold for titles, badges (e.g., Best Seller), and star ratings."
+    },
+    "background": "#FCF9F9",
+    "surface": "#FFFFFF",
+    "text": {
+      "primary": "#2C1A1D",
+      "secondary": "#7A6668",
+      "muted": "#B5A4A5"
+    },
+    "border": "#E8D8D8",
+    "success": "#2D6A4F",
+    "destructive": "#C9184A"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "'Cairo', sans-serif",
+      "body": "'Tajawal', sans-serif",
+      "logo": "Script-style Arabic"
+    },
+    "scales": {
+      "h1": "text-4xl font-bold tracking-tight text-[#9B111E]",
+      "h2": "text-2xl font-bold text-[#2C1A1D]",
+      "h3": "text-xl font-semibold text-[#2C1A1D]",
+      "body": "text-base font-normal text-[#2C1A1D]",
+      "small": "text-sm text-[#7A6668]"
+    }
+  },
+  "spacing": {
+    "container": "px-4 md:px-8 max-w-7xl mx-auto",
+    "section": "py-12 md:py-16 gap-8",
+    "card_padding": "p-4 md:p-6",
+    "item_gap": "gap-4"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#9B111E] text-white rounded-full px-6 py-3 font-semibold shadow-lg shadow-[#9B111E]/20 hover:bg-[#8A0303] transition-colors",
+      "secondary": "bg-[#F4E1E1] text-[#9B111E] rounded-full px-6 py-3 font-semibold hover:bg-[#E8D8D8] transition-colors",
+      "icon": "p-2 rounded-full bg-white text-[#9B111E] shadow-sm"
+    },
+    "cards": {
+      "product": "bg-white rounded-3xl p-4 shadow-[0_4px_20px_rgba(155,17,30,0.05)] border border-[#F4E1E1] flex flex-col items-center text-center hover:shadow-[0_8px_30px_rgba(155,17,30,0.1)] transition-shadow",
+      "category": "bg-[#F4E1E1] rounded-2xl p-6 flex flex-col items-center justify-center text-[#9B111E]"
+    },
+    "inputs": {
+      "text": "w-full bg-[#FCF9F9] border-b-2 border-[#E8D8D8] px-4 py-3 rounded-t-xl text-right focus:outline-none focus:border-[#9B111E] transition-colors",
+      "search": "w-full bg-[#F4E1E1] rounded-full px-6 py-3 text-right text-[#2C1A1D] placeholder:text-[#B5A4A5] focus:outline-none focus:ring-2 focus:ring-[#9B111E]/30"
+    },
+    "badges": {
+      "default": "bg-[#D4AF37] text-white text-xs px-2 py-1 rounded-full font-bold",
+      "discount": "bg-[#9B111E] text-white text-xs px-2 py-1 rounded-full font-bold"
+    }
+  },
+  "layout_patterns": {
+    "rtl_support": true,
+    "navigation": "Bottom Tab Navigation for Mobile (Home, Categories, Cart, Profile). Top header with logo center and search/cart icons.",
+    "grid": {
+      "categories": "grid grid-cols-2 md:grid-cols-4 gap-4",
+      "products": "grid grid-cols-2 lg:grid-cols-4 gap-4"
+    }
+  },
+  "media": {
+    "image_urls": {
+      "banners": [
+        {
+          "url": "https://images.unsplash.com/photo-1640164692456-b8501f1b1937?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxhcmFiJTIwd29tYW4lMjBiZWF1dHklMjBwb3J0cmFpdHxlbnwwfHx8fDE3Nzc4Mzk3NTF8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Arab woman beauty portrait (Hero Banner)"
+        }
+      ],
+      "products": [
+        {
+          "url": "https://images.unsplash.com/photo-1770981667079-d59bbacc0739?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBjb3NtZXRpY3MlMjBtYWtldXB8ZW58MHx8fHwxNzc3ODM5NzUxfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Luxury Lipsticks"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1770981667051-e2ad2a1c149d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBjb3NtZXRpY3MlMjBtYWtldXB8ZW58MHx8fHwxNzc3ODM5NzUxfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Dark red lipsticks with gold accents"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1773527142304-58116364b8a1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxwZXJmdW1lJTIwYm90dGxlJTIwZWxlZ2FudHxlbnwwfHx8fDE3Nzc4Mzk3NTF8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Elegant perfume bottles"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1774682061055-3bfe402e5a12?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwzfHxwZXJmdW1lJTIwYm90dGxlJTIwZWxlZ2FudHxlbnwwfHx8fDE3Nzc4Mzk3NTF8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Clear glass perfume bottle on velvet"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "Ensure RTL alignment (dir='rtl') is set on the root wrapper.",
+    "Use Phosphor Icons or Lucide React icons with rounded/duotone styles to match the feminine aesthetic.",
+    "Implement Shadcn/UI components but heavily override borders to rounded-3xl and backgrounds to the dusty pink (#F4E1E1) and white scheme.",
+    "Admin Dashboard screens should follow a slightly denser layout but maintain the same color palette and typography.",
+    "DO NOT use Inter or standard sans-serif; import and use 'Cairo' and 'Tajawal' from Google Fonts.",
+    "All interactive elements must have a data-testid attribute.",
+    "DO NOT use generic placeholder images. Use the provided Unsplash URLs.",
+    "Focus on smooth bottom-tab navigation patterns typical of React Native or PWA mobile apps."
+  ]
+}
